@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -20,6 +20,16 @@
     <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" Version="17.12.6" />
     <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" Version="1.4.3" />
     <PackageReference Include="MSTest" Version="3.6.4" />
+    <PackageReference Include="NSubstitute" Version="5.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VExam.Application.Services\VExam.Application.Services.csproj" />
+    <ProjectReference Include="..\VExam.Domain.Entities\VExam.Domain.Entities.csproj" />
+    <ProjectReference Include="..\VExam.Domain.RepositoryContracts\VExam.Domain.RepositoryContracts.csproj" />
+    <ProjectReference Include="..\VExam.Infrastructure.Bases\VExam.Infrastructure.Bases.csproj" />
+    <ProjectReference Include="..\VExam.Infrastructure.Proxies\VExam.Infrastructure.Proxies.csproj" />
+    <ProjectReference Include="..\VExam.XCutting\VExam.XCutting.csproj" />
   </ItemGroup>
 
   <ItemGroup>

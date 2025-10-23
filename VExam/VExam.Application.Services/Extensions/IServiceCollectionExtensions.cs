@@ -39,12 +39,12 @@ namespace VExam.Application.Services.Extensions
                     healthQuery: "SELECT 1;",
                     failureStatus: HealthStatus.Unhealthy,
                     timeout: TimeSpan.FromSeconds(5),
-                    tags: new[] { "Database" })
+                    tags: ["Database"])
                 .AddRedis(
                     redisConnectionString: configuration.GetConnectionString("RedisConnection")!,
                     failureStatus: HealthStatus.Unhealthy,
                     timeout: TimeSpan.FromSeconds(3),
-                    tags: new[] { "Inmemory Database" });
+                    tags: ["Inmemory Database"]);
         }
     }
 }
