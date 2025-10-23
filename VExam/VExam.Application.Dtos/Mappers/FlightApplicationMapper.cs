@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace VExam.Application.Dtos.Mappers
 {
-    public class FlightToEntity
+    public class FlightApplicationMapper
     {
-
+        // Mapping logic would go here
     }
 }

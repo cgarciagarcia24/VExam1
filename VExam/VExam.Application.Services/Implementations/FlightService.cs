@@ -97,24 +97,23 @@ namespace VExam.Application.Services.Implementations
             }
         }
 
-        public async Task<OperationResult<List<PassengerFlightDto>>> GetPassengersByFlightAsync(string flightId, CancellationToken cancellationToken)
+        public async Task<OperationResult<List<PassengerHandbagDto>>> GetPassengersByFlightAsync(string flightId, CancellationToken cancellationToken)
         {
-            var operation = new OperationResult<List<PassengerFlightDto>>();
+            var operation = new OperationResult<List<PassengerHandbagDto>>();
 
             var flightResult = await _flightRepository.GetFlightWithPassengersAsync(flightId, cancellationToken);
             if (flightResult.HasErrors) return operation.AddErrors(flightResult.Errors);
 
             var flight = flightResult.Result;
             if (flight == null || flight.Passengers == null)
-                return operation.AddResult(new List<PassengerFlightDto>());
+                return operation.AddResult(new List<PassengerHandbagDto>());
 
-            var result = flight.Passengers.Select(p => new PassengerFlightDto
+            var result = flight.Passengers.Select(p => new PassengerHandbagDto
             {
                 PassengerId = p.PassengerId,
                 FlightId = flight.FlightId,
                 Name = p.Name,
                 Surname = p.Surname,
-                Weight = p.Weight,
                 HaveHandBag = p.Baggages?.Any(b => b.Weight <= 10m) ?? false
             }).ToList();
 
@@ -141,9 +140,12 @@ namespace VExam.Application.Services.Implementations
             var result = flight.Passengers
                 .Select(p => new PassengerHandbagDto
                 {
+                    PassengerId = p.PassengerId,
+                    FlightId = flight.FlightId,
                     Name = p.Name,
                     Surname = p.Surname,
-                    HaveHandBag = p.HasHandBag() // domain logic
+                    Weight = p.Weight,
+                    HaveHandBag = p.Baggages?.Any(b => b.Weight <= 10m) ?? false
                 })
                 .ToList();
 
@@ -180,24 +182,32 @@ namespace VExam.Application.Services.Implementations
             return operation.AddResult(result);
         }
 
-        public async Task<OperationResult<List<FlightWeightDto>>> GetWeightPerFlightAsync(CancellationToken cancellationToken)
+        public async Task<OperationResult<List<FlightWeightDto>>> GetAverageWeightPerFlightAsync(CancellationToken cancellationToken)
         {
             var operation = new OperationResult<List<FlightWeightDto>>();
 
-            var flightsResult = await _flightRepository.GetFlights(cancellationToken);
+            // Get all flights with passengers and baggage
+            var flightsResult = await _flightRepository.GetAllWithPassengersAsync(cancellationToken);
             if (flightsResult.HasErrors) return operation.AddErrors(flightsResult.Errors);
 
-            var result = flightsResult.Result!
-                .Select(f =>
+            var flights = flightsResult.Result ?? Enumerable.Empty<FlightEntity>();
+
+            var result = flights.Select(f =>
+            {
+                var passengers = f.Passengers ?? Enumerable.Empty<PassengerEntity>();
+
+                // Total weight = sum of passenger weight + sum of all baggage weight
+                var totalWeight = passengers.Sum(p => p.Weight + (p.Baggages?.Sum(b => b.Weight) ?? 0));
+
+                // Average weight = total weight / number of passengers (if >0)
+                var averageWeight = passengers.Any() ? totalWeight / passengers.Count() : 0;
+
+                return new FlightWeightDto
                 {
-                    var totalWeight = f.Passengers?.Sum(p => p.Weight + (p.Baggages?.Sum(b => b.Weight) ?? 0)) ?? 0;
-                    return new FlightWeightDto
-                    {
-                        FlightId = f.FlightId,
-                        TotalWeight = Math.Round(totalWeight, 2)
-                    };
-                })
-                .ToList();
+                    FlightId = f.FlightId,
+                    TotalWeight = Math.Round(averageWeight, 2)
+                };
+            }).ToList();
 
             return operation.AddResult(result);
         }

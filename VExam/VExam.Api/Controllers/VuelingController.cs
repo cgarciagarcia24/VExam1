@@ -51,7 +51,7 @@ namespace VExam.Api.Controllers
         [HttpGet("average-weight-by-flight")]
         public async Task<IActionResult> GetAverageWeightByFlight(CancellationToken cancellationToken)
         {
-            var result = await _flightService.GetWeightPerFlightAsync(cancellationToken);
+            var result = await _flightService.GetAverageWeightPerFlightAsync(cancellationToken);
             if (result.HasErrors) return BadRequest(result.Errors);
             return Ok(result.Result);
         }

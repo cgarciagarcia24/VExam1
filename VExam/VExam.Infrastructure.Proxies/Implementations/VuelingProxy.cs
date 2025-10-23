@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using VExam.Infrastructure.Proxies.Contracts;
 using VExam.Infrastructure.Proxies.Dtos;
 using VExam.XCutting;
@@ -13,7 +14,11 @@ namespace VExam.Infrastructure.Proxies.Implementations
 
         private static readonly JsonSerializerOptions _jsonOptions = new()
         {
-            PropertyNameCaseInsensitive = true
+            ReferenceHandler = ReferenceHandler.IgnoreCycles,
+            PropertyNameCaseInsensitive = true,
+            MaxDepth = 10,
+            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         };
 
         public async Task<OperationResult<IEnumerable<VuelingFlightDto>>> GetFlightsAsync(CancellationToken cancellationToken)

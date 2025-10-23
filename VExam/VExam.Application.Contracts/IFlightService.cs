@@ -14,10 +14,10 @@ namespace VExam.Application.Contracts
         Task<OperationResult<bool>> DeleteFlight(string id, CancellationToken cancellationToken);
 
         // Custom Endpoints
-        Task<OperationResult<List<PassengerFlightDto>>> GetPassengersByFlightAsync(string flightId, CancellationToken cancellationToken);
+        Task<OperationResult<List<PassengerHandbagDto>>> GetPassengersByFlightAsync(string flightId, CancellationToken cancellationToken);
         Task<OperationResult<List<PassengerHandbagDto>>> GetPassengersWithHandBagAsync(string flightId, CancellationToken cancellationToken);
         Task<OperationResult<List<FlightTotalsDto>>> GetTotalsPerFlightAsync(CancellationToken cancellationToken);
-        Task<OperationResult<List<FlightWeightDto>>> GetWeightPerFlightAsync(CancellationToken cancellationToken);
+        Task<OperationResult<List<FlightWeightDto>>> GetAverageWeightPerFlightAsync(CancellationToken cancellationToken);
     }
 }
 

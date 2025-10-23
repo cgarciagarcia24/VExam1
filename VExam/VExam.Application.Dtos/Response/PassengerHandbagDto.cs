@@ -8,8 +8,11 @@ namespace VExam.Application.Dtos.Response
 {
     public class PassengerHandbagDto
     {
-        public string Name { get; set; } = null!;
-        public string Surname { get; set; } = null!;
+        public string PassengerId { get; set; }
+        public string FlightId { get; set; }
+        public string Name { get; set; }
+        public string Surname { get; set; }
+        public decimal Weight { get; set; }
         public bool HaveHandBag { get; set; }
     }
 }
