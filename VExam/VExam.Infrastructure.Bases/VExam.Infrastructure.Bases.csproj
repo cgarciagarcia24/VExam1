@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\VExam.Domain.RepositoryContracts\VExam.Domain.RepositoryContracts.csproj" />
     <ProjectReference Include="..\VExam.Infrastructure.Context\VExam.Infrastructure.Context.csproj" />
     <ProjectReference Include="..\VExam.Infrastructure.Datamodels\VExam.Infrastructure.Datamodels.csproj" />
   </ItemGroup>

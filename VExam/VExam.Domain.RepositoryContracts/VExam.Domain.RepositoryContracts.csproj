@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\VExam.Infrastructure.Datamodels\VExam.Infrastructure.Datamodels.csproj" />
+    <ProjectReference Include="..\VExam.XCutting\VExam.XCutting.csproj" />
+  </ItemGroup>
+
 </Project>

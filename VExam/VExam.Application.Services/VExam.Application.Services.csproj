@@ -7,10 +7,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+	<PackageReference Include="AspNetCore.HealthChecks.Redis" Version="8.0.1" />
+    <PackageReference Include="AspNetCore.HealthChecks.SqlServer" Version="8.0.2" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="8.0.0" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\VExam.Application.Contracts\VExam.Application.Contracts.csproj" />
+    <ProjectReference Include="..\VExam.Application.Dtos\VExam.Application.Dtos.csproj" />
     <ProjectReference Include="..\VExam.Domain.Entities\VExam.Domain.Entities.csproj" />
     <ProjectReference Include="..\VExam.Domain.RepositoryContracts\VExam.Domain.RepositoryContracts.csproj" />
     <ProjectReference Include="..\VExam.Infrastructure.Bases\VExam.Infrastructure.Bases.csproj" />

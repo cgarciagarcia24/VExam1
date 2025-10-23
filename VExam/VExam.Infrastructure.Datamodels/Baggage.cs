@@ -6,11 +6,13 @@ using System.Threading.Tasks;
 
 namespace VExam.Infrastructure.Datamodels
 {
-    internal class Baggage
+    public class Baggage
     {
-            public string baggageId { get; set; }
-            public string passengerId { get; set; }
-            public float weight { get; set; }
-            public string type { get; set; }
+        public string BaggageId { get; set; } = string.Empty;
+        public string PassengerId { get; set; } = string.Empty;
+        public decimal Weight { get; set; } = 0;
+        public string Type { get; set; } = string.Empty;
+
+        public Passenger? Passenger { get; set; }
     }
 }

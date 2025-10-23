@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VExam.Application.Dtos\VExam.Application.Dtos.csproj" />
+    <ProjectReference Include="..\VExam.Domain.Entities\VExam.Domain.Entities.csproj" />
+    <ProjectReference Include="..\VExam.XCutting\VExam.XCutting.csproj" />
+  </ItemGroup>
+
+</Project>

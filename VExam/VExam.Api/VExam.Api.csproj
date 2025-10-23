@@ -29,4 +29,8 @@
     <ProjectReference Include="..\VExam.XCutting\VExam.XCutting.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Validators\" />
+  </ItemGroup>
+
 </Project>

@@ -41,6 +41,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VExam.XCutting", "VExam.XCu
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VExam.Domain.RepositoryContracts", "VExam.Domain.RepositoryContracts\VExam.Domain.RepositoryContracts.csproj", "{05544E13-C7D9-4A32-841D-5CE0FB2ED734}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VExam.Infrastructure.Proxies.Integration.Tests", "VExam.Infrastructure.Proxies.Integration.Tests\VExam.Infrastructure.Proxies.Integration.Tests.csproj", "{E872ABA2-82B6-4170-90CD-3627E8BE995B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VExam.Infrastructure.Repositories.Integration.Tests", "VExam.Infrastructure.Repositories.Integration.Tests\VExam.Infrastructure.Repositories.Integration.Tests.csproj", "{C20FF7D7-07D0-4044-ACA9-86AD2E381B1E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VExam.Application.Contracts", "VExam.Application.Contracts\VExam.Application.Contracts.csproj", "{A52F0E9B-A146-402E-9A46-62A4D4538027}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -99,6 +105,18 @@ Global
 		{05544E13-C7D9-4A32-841D-5CE0FB2ED734}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{05544E13-C7D9-4A32-841D-5CE0FB2ED734}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{05544E13-C7D9-4A32-841D-5CE0FB2ED734}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E872ABA2-82B6-4170-90CD-3627E8BE995B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E872ABA2-82B6-4170-90CD-3627E8BE995B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E872ABA2-82B6-4170-90CD-3627E8BE995B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E872ABA2-82B6-4170-90CD-3627E8BE995B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C20FF7D7-07D0-4044-ACA9-86AD2E381B1E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C20FF7D7-07D0-4044-ACA9-86AD2E381B1E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C20FF7D7-07D0-4044-ACA9-86AD2E381B1E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C20FF7D7-07D0-4044-ACA9-86AD2E381B1E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A52F0E9B-A146-402E-9A46-62A4D4538027}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A52F0E9B-A146-402E-9A46-62A4D4538027}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A52F0E9B-A146-402E-9A46-62A4D4538027}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A52F0E9B-A146-402E-9A46-62A4D4538027}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -117,6 +135,9 @@ Global
 		{7810E2D8-EAFE-4F61-8408-B241CD67AD8E} = {12063979-579D-4CEE-AFEE-94471C97761F}
 		{0326CCBF-137D-4B1C-B3B8-05E5DDF0519C} = {7DA35EFF-C621-447C-B436-9BFB8B41427E}
 		{05544E13-C7D9-4A32-841D-5CE0FB2ED734} = {7CF236F4-6744-4DB1-8F5F-927E30DC6275}
+		{E872ABA2-82B6-4170-90CD-3627E8BE995B} = {8D54B86B-71A7-40E7-943A-1DE4A2F19CA2}
+		{C20FF7D7-07D0-4044-ACA9-86AD2E381B1E} = {8D54B86B-71A7-40E7-943A-1DE4A2F19CA2}
+		{A52F0E9B-A146-402E-9A46-62A4D4538027} = {F7FB3E72-7C31-4FA9-829C-BAE4B2151A08}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {9866F79E-27DF-4E9B-BF2F-2F8428E1A29D}

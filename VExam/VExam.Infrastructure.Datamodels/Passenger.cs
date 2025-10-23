@@ -8,10 +8,13 @@ namespace VExam.Infrastructure.Datamodels
 {
     public class Passenger
     {
-            public string name { get; set; }
-            public string surname { get; set; }
-            public string flightId { get; set; }
-            public string passengerId { get; set; }
-            public float weight { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Surname { get; set; } = string.Empty;
+        public string FlightId { get; set; } = string.Empty;
+        public string PassengerId { get; set; } = string.Empty;
+        public decimal Weight { get; set; } = 0;
+
+        public Flight? Flight { get; set; }
+        public List<Baggage> Baggages { get; set; } = [];
     }
 }

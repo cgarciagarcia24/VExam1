@@ -1,9 +1,9 @@
-﻿using InvoiceEF.Crud.Domain.Contracts;
+﻿using VExam.Domain.RepositoryContracts;
 using Microsoft.Extensions.Caching.Distributed;
 using System.Text.Json;
 
 
-namespace InvoiceEF.Crud.Infrastructure.Base.Implementations
+namespace VExam.Infrastructure.Bases.Implementations
 {
     public class RedisCacheService : ICacheService
     {

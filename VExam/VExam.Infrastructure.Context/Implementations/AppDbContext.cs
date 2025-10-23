@@ -5,12 +5,9 @@ namespace VExam.Infrastructure.Context.Implementations
 {
     public partial class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
     {
-        public DbSet<Client> Clients { get; set; }
-        public DbSet<Company> Companies { get; set; }
-        public DbSet<Invoice> Invoices { get; set; }
-        public DbSet<InvoiceLine> InvoiceLines { get; set; }
-
-        public DbSet<ForbesPerson> ForbesPeople { get; set; }
+        public DbSet<Flight> Flights { get; set; }
+        public DbSet<Passenger> Passengers { get; set; }
+        public DbSet<Baggage> Baggages { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

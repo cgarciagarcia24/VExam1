@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\VExam.Domain.Entities\VExam.Domain.Entities.csproj" />
+  </ItemGroup>
+
 </Project>

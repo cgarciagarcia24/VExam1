@@ -1,7 +1,8 @@
-﻿using InvoiceEF.Crud.CrossCutting;
-using InvoiceEF.Crud.Infrastructure.Mappers;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using VExam.Infrastructure.Context.Implementations;
+using VExam.Infrastructure.Datamodels;
+using VExam.Infrastructure.Datamodels.Mappers;
+using VExam.XCutting;
 
 
 namespace VExam.Infrastructure.Bases.Implementations
@@ -35,7 +36,7 @@ namespace VExam.Infrastructure.Bases.Implementations
             return result;
         }
 
-        public virtual async Task<OperationResult<TEntity?>> GetByIdAsync(Guid id, CancellationToken cancellationToken)
+        public virtual async Task<OperationResult<TEntity?>> GetByIdAsync(string id, CancellationToken cancellationToken)
         {
             var result = new OperationResult<TEntity?>();
             try
@@ -86,7 +87,7 @@ namespace VExam.Infrastructure.Bases.Implementations
             return result;
         }
 
-        public virtual async Task<OperationResult<bool>> DeleteAsync(Guid id, CancellationToken cancellationToken)
+        public virtual async Task<OperationResult<bool>> DeleteAsync(string id, CancellationToken cancellationToken)
         {
             var result = new OperationResult<bool>();
 
@@ -103,7 +104,22 @@ namespace VExam.Infrastructure.Bases.Implementations
             return result;
         }
 
+        public async Task<OperationResult<bool>> DeleteAllAsync(CancellationToken cancellationToken = default)
+        {
+            var operation = new OperationResult<bool>();
+            try
+            {
+                _context.Set<Flight>().RemoveRange(_context.Set<Flight>());
+                await _context.SaveChangesAsync(cancellationToken);
+                return operation.AddResult(true);
+            }
+            catch (Exception ex)
+            {
+                return operation.AddException(ex);
+            }
+        }
+
         protected abstract void UpdateEntity(TModel model, TEntity domainEntity);
-        protected abstract Guid GetId(TEntity domainEntity);
+        protected abstract String GetId(TEntity domainEntity);
     }
 }

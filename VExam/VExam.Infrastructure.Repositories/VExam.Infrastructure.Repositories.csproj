@@ -14,15 +14,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\VExam.Application.Dtos\VExam.Application.Dtos.csproj" />
+    <ProjectReference Include="..\VExam.Domain.Entities\VExam.Domain.Entities.csproj" />
     <ProjectReference Include="..\VExam.Domain.RepositoryContracts\VExam.Domain.RepositoryContracts.csproj" />
     <ProjectReference Include="..\VExam.Infrastructure.Bases\VExam.Infrastructure.Bases.csproj" />
     <ProjectReference Include="..\VExam.Infrastructure.Context\VExam.Infrastructure.Context.csproj" />
     <ProjectReference Include="..\VExam.Infrastructure.Datamodels\VExam.Infrastructure.Datamodels.csproj" />
     <ProjectReference Include="..\VExam.XCutting\VExam.XCutting.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Implementations\" />
   </ItemGroup>
 
 </Project>

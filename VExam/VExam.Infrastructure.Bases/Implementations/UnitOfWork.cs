@@ -39,6 +39,8 @@ namespace InvoiceEF.Crud.Infrastructure.Base.Implementations
             }
         }
 
+        public IExecutionStrategy CreateExecutionStrategy() => _context.Database.CreateExecutionStrategy();
+
         public void Dispose()
         {
             _context.Dispose();

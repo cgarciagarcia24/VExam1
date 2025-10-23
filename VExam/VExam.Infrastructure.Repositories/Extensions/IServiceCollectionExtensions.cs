@@ -4,6 +4,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StackExchange.Redis;
+using VExam.Domain.Entities;
+using VExam.Domain.RepositoryContracts;
+using VExam.Infrastructure.Bases.Implementations;
+using VExam.Infrastructure.Context.Implementations;
+using VExam.Infrastructure.Datamodels;
+using VExam.Infrastructure.Datamodels.Mappers;
+using VExam.Infrastructure.Repositories.Implementations;
 
 namespace VExam.Infrastructure.Repositories.Extensions
 {
@@ -19,23 +26,20 @@ namespace VExam.Infrastructure.Repositories.Extensions
         {
             // Register services here
             services
-                .AddScoped<IClientRepository, ClientRepository>()
-                .AddScoped<ICompanyRepository, CompanyRepository>()
-                .AddScoped<IInvoiceRepository, InvoiceRepository>()
-                .AddScoped<IInvoiceLineRepository, InvoiceLineRepository>()
-                .AddScoped<IForbesRepository, ForbesRepository>()
+                .AddScoped<IFlightRepository, FlightRepository>()
+                .AddScoped<IPassengerRepository, PassengerRepository>()
+                .AddScoped<IBaggageRepository, BaggageRepository>()
 
-                .AddScoped<IMapper<ClientEntity, Client>, ClientMapper>()
-                .AddScoped<IMapper<CompanyEntity, Company>, CompanyMapper>()
-                .AddScoped<IMapper<InvoiceEntity, Invoice>, InvoiceMapper>()
-                .AddScoped<IMapper<InvoiceLineEntity, InvoiceLine>, InvoiceLineMapper>()
-                .AddScoped<IMapper<ForbesPersonEntity, ForbesPerson>, ForbesMapper>()
+                .AddScoped<IMapper<FlightEntity, Flight>, FlightMapper>()
+                .AddScoped<IMapper<PassengerEntity, Passenger>, PassengerMapper>()
+                .AddScoped<IMapper<BaggageEntity, Baggage>, BaggageMapper>()
+
 
                 .AddScoped<IUnitOfWork, UnitOfWork>()
 
                 .AddDbContext<AppDbContext>(options =>
                     options.UseSqlServer(
-                        configuration.GetConnectionString("InvoiceDocker2"),
+                        configuration.GetConnectionString("VExamDb"),
                         sqlOptions =>
                         {
                             sqlOptions.EnableRetryOnFailure();
